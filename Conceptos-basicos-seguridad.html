@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principios de Seguridad Informática - Curso de Especialización</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; scroll-behavior: smooth; }
+        .section-card { background: white; border-radius: 1.5rem; border: 1px solid #e2e8f0; padding: 2.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .correct-answer { border-color: #10b981 !important; background-color: #f0fdf4 !important; }
+        .wrong-answer { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+        .explanation { display: none; font-size: 0.875rem; margin-top: 0.5rem; color: #475569; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/80 border-b border-slate-200 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-bold text-sky-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>CiberSeguridad Nivel 0</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#cia" class="hover:text-sky-600 transition">Tríada CIA</a>
+                <a href="#amenazas" class="hover:text-sky-600 transition">Amenazas</a>
+                <a href="#riesgo" class="hover:text-sky-600 transition">Gestión de Riesgo</a>
+                <a href="#evaluacion" class="bg-sky-600 text-white px-4 py-1.5 rounded-full hover:bg-sky-700 transition">Test de Entrada</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="max-w-4xl mx-auto px-6 py-16 text-center">
+        <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Requisito de Entrada: Seguridad Básica</h1>
+        <p class="text-lg text-slate-600">Módulo de nivelación técnica sobre los fundamentos de la seguridad de la información.</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 space-y-12 pb-24">
+
+        <!-- Sección 1: Tríada CIA -->
+        <section id="cia" class="section-card">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-sky-800">1. La Tríada CIA</h2>
+                    <p class="text-slate-600 mb-6">El modelo fundamental de la seguridad de la información se basa en tres pilares que garantizan la protección del dato:</p>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="font-bold text-sky-600">C</span>
+                            <span><strong>Confidencialidad:</strong> Acceso restringido solo a usuarios autorizados mediante cifrado y control de acceso.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-emerald-600">I</span>
+                            <span><strong>Integridad:</strong> Garantía de que la información no ha sido alterada durante su almacenamiento o tránsito.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="font-bold text-amber-600">A</span>
+                            <span><strong>Disponibilidad:</strong> Asegurar que los sistemas y datos estén listos para su uso cuando se necesiten.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl flex flex-col items-center">
+                    <canvas id="ciaChart" class="max-w-[250px]"></canvas>
+                    <p class="text-xs text-slate-400 mt-4 text-center">Modelo de equilibrio CIA</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Amenazas y Vulnerabilidades -->
+        <section id="amenazas" class="section-card">
+            <h2 class="text-2xl font-bold mb-6 text-sky-800">2. Amenazas y Vulnerabilidades</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 bg-red-50 rounded-xl border border-red-100">
+                    <h3 class="font-bold text-red-700 flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Amenaza
+                    </h3>
+                    <p class="text-sm text-red-800">Evento externo o interno con potencial de causar daño. Ejemplos: Malware, hackers, terremotos, errores humanos.</p>
+                </div>
+                <div class="p-6 bg-amber-50 rounded-xl border border-amber-100">
+                    <h3 class="font-bold text-amber-700 flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1a1 1 0 112 0v1a1 1 0 11-2 0zM13.536 14.95a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 011.414-1.414l.707.707z" />
+                        </svg>
+                        Vulnerabilidad
+                    </h3>
+                    <p class="text-sm text-amber-800">Debilidad o fallo en el sistema que puede ser explotado. Ejemplos: Código mal escrito, falta de parches, contraseñas débiles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Gestión de Riesgos (NUEVA Y COMPLETA) -->
+        <section id="riesgo" class="section-card">
+            <h2 class="text-2xl font-bold mb-6 text-sky-800">3. Gestión del Riesgo</h2>
+            <div class="space-y-8">
+                <p class="text-slate-600">El riesgo es la probabilidad de que una amenaza explote una vulnerabilidad. No se puede eliminar al 100%, pero sí gestionar mediante estas cuatro estrategias:</p>
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 border rounded-xl bg-slate-50 hover:shadow-md transition">
+                        <div class="font-bold text-sky-700 mb-1 uppercase text-xs tracking-wider">Mitigar</div>
+                        <p class="text-sm text-slate-600">Implementar controles (antivirus, firewall) para reducir el impacto o la probabilidad.</p>
+                    </div>
+                    <div class="p-5 border rounded-xl bg-slate-50 hover:shadow-md transition">
+                        <div class="font-bold text-emerald-700 mb-1 uppercase text-xs tracking-wider">Transferir</div>
+                        <p class="text-sm text-slate-600">Pasar la responsabilidad a un tercero, como contratar un seguro de ciberseguridad.</p>
+                    </div>
+                    <div class="p-5 border rounded-xl bg-slate-50 hover:shadow-md transition">
+                        <div class="font-bold text-rose-700 mb-1 uppercase text-xs tracking-wider">Evitar</div>
+                        <p class="text-sm text-slate-600">Eliminar la causa del riesgo. Ej: No usar un software obsoleto si es muy peligroso.</p>
+                    </div>
+                    <div class="p-5 border rounded-xl bg-slate-50 hover:shadow-md transition">
+                        <div class="font-bold text-amber-700 mb-1 uppercase text-xs tracking-wider">Aceptar</div>
+                        <p class="text-sm text-slate-600">Asumir que el riesgo existe si el coste de protegerlo es mayor que el daño potencial.</p>
+                    </div>
+                </div>
+
+                <div class="bg-sky-50 p-6 rounded-2xl flex items-center justify-between border border-sky-100">
+                    <div class="max-w-md">
+                        <h4 class="font-bold text-sky-900 mb-2">Fórmula del Riesgo Inherente</h4>
+                        <code class="text-sky-700 bg-white px-3 py-1 rounded-lg border border-sky-200 font-bold block w-fit">Riesgo = Impacto × Probabilidad</code>
+                    </div>
+                    <div class="hidden lg:block">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Autoevaluación -->
+        <section id="evaluacion" class="section-card">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Validación de Conocimientos</h2>
+                <p class="text-slate-500">Responde a este test para verificar tu nivel. Se mostrarán las soluciones al finalizar.</p>
+            </div>
+
+            <form id="quizForm" class="space-y-8 max-w-2xl mx-auto">
+                <!-- Pregunta 1 -->
+                <div class="question-block" data-id="1" data-correct="b">
+                    <p class="font-bold mb-4">1. Un sistema de copias de seguridad (Backup) diario garantiza principalmente la:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q1" value="a" class="w-4 h-4">
+                            <span>Confidencialidad</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q1" value="b" class="w-4 h-4">
+                            <span>Disponibilidad</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q1" value="c" class="w-4 h-4">
+                            <span>Autenticidad</span>
+                        </label>
+                    </div>
+                    <p class="explanation mt-3 p-3 bg-slate-100 rounded-lg"><strong>Respuesta Correcta: B.</strong> El Backup asegura que el dato esté accesible (Disponible) tras un desastre o borrado.</p>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="question-block" data-id="2" data-correct="a">
+                    <p class="font-bold mb-4">2. En ciberseguridad, un "Puerto abierto por descuido en un servidor" es una:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q2" value="a" class="w-4 h-4">
+                            <span>Vulnerabilidad</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q2" value="b" class="w-4 h-4">
+                            <span>Amenaza</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q2" value="c" class="w-4 h-4">
+                            <span>Control preventivo</span>
+                        </label>
+                    </div>
+                    <p class="explanation mt-3 p-3 bg-slate-100 rounded-lg"><strong>Respuesta Correcta: A.</strong> Es una debilidad intrínseca del sistema, por tanto, una vulnerabilidad.</p>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="question-block" data-id="3" data-correct="c">
+                    <p class="font-bold mb-4">3. Si decides contratar un seguro para que cubra los gastos en caso de un ataque de ransomware, estás decidiendo el riesgo como:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q3" value="a" class="w-4 h-4">
+                            <span>Mitigar</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q3" value="b" class="w-4 h-4">
+                            <span>Evitar</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:bg-slate-50 transition option">
+                            <input type="radio" name="q3" value="c" class="w-4 h-4">
+                            <span>Transferir</span>
+                        </label>
+                    </div>
+                    <p class="explanation mt-3 p-3 bg-slate-100 rounded-lg"><strong>Respuesta Correcta: C.</strong> Al contratar un seguro, trasladas (transfieres) el impacto económico a otra entidad.</p>
+                </div>
+
+                <button type="button" onclick="checkAnswers()" class="w-full bg-sky-600 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-sky-700 transition-all text-lg">
+                    Finalizar y ver soluciones
+                </button>
+            </form>
+
+            <div id="resultBox" class="hidden mt-12 p-8 rounded-3xl text-center border-2">
+                <p id="scoreText" class="text-4xl font-black mb-2"></p>
+                <p id="commentText" class="font-medium text-slate-700"></p>
+                <button onclick="location.reload()" class="mt-4 text-sky-600 underline text-sm">Reiniciar test</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+        <p class="text-xs uppercase tracking-widest font-bold text-white mb-2">Especialización en CiberSeguridad TI</p>
+        <p class="text-xs">Documento generado para fines académicos de nivelación.</p>
+    </footer>
+
+    <script>
+        // Inicialización de Gráfico CIA
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('ciaChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Confidencialidad', 'Integridad', 'Disponibilidad'],
+                    datasets: [{
+                        data: [33, 33, 33],
+                        backgroundColor: ['#0ea5e9', '#10b981', '#f59e0b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        });
+
+        // Lógica del Cuestionario
+        function checkAnswers() {
+            const blocks = document.querySelectorAll('.question-block');
+            let score = 0;
+
+            blocks.forEach((block) => {
+                const correct = block.dataset.correct;
+                const selected = block.querySelector('input:checked');
+                const options = block.querySelectorAll('.option');
+                const explanation = block.querySelector('.explanation');
+
+                // Mostrar explicaciones
+                explanation.style.display = 'block';
+
+                // Marcar la correcta en verde
+                options.forEach(opt => {
+                    if (opt.querySelector('input').value === correct) {
+                        opt.classList.add('correct-answer');
+                    }
+                });
+
+                // Marcar si el usuario se equivocó
+                if (selected) {
+                    if (selected.value === correct) {
+                        score++;
+                    } else {
+                        selected.closest('.option').classList.add('wrong-answer');
+                    }
+                }
+            });
+
+            // Mostrar caja de resultados
+            const resultBox = document.getElementById('resultBox');
+            const scoreText = document.getElementById('scoreText');
+            const commentText = document.getElementById('commentText');
+
+            resultBox.classList.remove('hidden');
+            scoreText.innerText = `${score} / 3`;
+
+            if (score === 3) {
+                resultBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                commentText.innerText = "¡Perfecto! Dominas los conceptos básicos del acceso.";
+            } else {
+                resultBox.classList.add('bg-amber-50', 'border-amber-200');
+                commentText.innerText = "Revisa las respuestas marcadas en rojo para mejorar.";
+            }
+
+            // Deshabilitar botón
+            document.querySelector('button[onclick="checkAnswers()"]').disabled = true;
+            document.querySelector('button[onclick="checkAnswers()"]').innerText = "Evaluación enviada";
+            
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

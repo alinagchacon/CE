@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curs d'Especialització en Ciberseguretat - Pla Interactiu</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Warm Professional & Tech Blue -->
+    <!-- Background: Neutral Warm (Slate/Gray with warm tint) -->
+    <!-- Accents: Cyber Blue (#0ea5e9), Security Red (#ef4444) for alerts, Success Green (#22c55e) -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        
+        /* Chart Container Styling - Mandatory */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            max-height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar for Module Content */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #0ea5e9;
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+        .inactive-tab {
+            color: #64748b;
+        }
+        .inactive-tab:hover {
+            color: #334155;
+        }
+    </style>
+    
+    <!-- Application Structure Plan: 
+         1. Header: Course Identity.
+         2. KPIs & Viz: Immediate quantitative context (ECTS/Hours).
+         3. Navigation (Timeline): Trimester-based filtering to guide the user through the year.
+         4. Module Grid: The core content, dynamically updated based on Timeline.
+         5. Active Lab: A dedicated interactive section for the 'Incidents' worksheet content (Taxonomy & OSINT). 
+         This structure moves from abstract (planning) to concrete (learning exercises). 
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Doughnut Chart: To show ECTS distribution. Best for comparing parts to a whole.
+         - Cards: For modules, allowing discrete chunks of info.
+         - Interactive Form: For the Taxonomy exercise.
+         - Accordion/Toggle: For OSINT tools to keep the interface clean.
+         - CONFIRMATION: NO SVG graphics used (FontAwesome font icons used). NO Mermaid JS used.
+    -->
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-shield-halved text-sky-600 text-2xl mr-3"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-800 tracking-tight">Ciberseguretat TI</h1>
+                        <p class="text-xs text-slate-500 font-medium">Curs d'Especialització - Pla Docent</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="scrollToSection('dashboard')" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Panell</button>
+                    <button onclick="scrollToSection('roadmap')" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition">Temari</button>
+                    <button onclick="scrollToSection('lab')" class="px-3 py-1.5 bg-sky-100 text-sky-700 rounded-md text-sm font-semibold hover:bg-sky-200 transition">Laboratori Actiu</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Intro Section -->
+        <div class="mb-10 text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-3">Formació d'Alt Nivell en Ciberseguretat</h2>
+            <p class="text-slate-600 text-lg leading-relaxed">
+                Benvinguts a l'entorn interactiu del curs. Aquí podreu explorar la planificació anual, analitzar la càrrega lectiva i practicar amb exercicis reals de taxonomia d'incidents.
+            </p>
+        </div>
+
+        <!-- KPI & Visualization Dashboard -->
+        <section id="dashboard" class="mb-16 scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- KPIs -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 uppercase">Hores Totals</p>
+                            <p class="text-4xl font-bold text-slate-800">720</p>
+                        </div>
+                        <div class="h-12 w-12 bg-blue-50 rounded-full flex items-center justify-center">
+                            <i class="fa-regular fa-clock text-blue-500 text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 uppercase">Crèdits ECTS</p>
+                            <p class="text-4xl font-bold text-slate-800">43</p>
+                        </div>
+                        <div class="h-12 w-12 bg-emerald-50 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-emerald-500 text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="font-semibold text-slate-800 mb-2">Objectius Principals</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-sky-500 mt-1 mr-2"></i><span>Defensa activa i passiva de xarxes</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-sky-500 mt-1 mr-2"></i><span>Anàlisi forense i resposta a incidents</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-sky-500 mt-1 mr-2"></i><span>Normativa i hacking ètic</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center">
+                    <h3 class="w-full text-left font-semibold text-slate-800 mb-4 border-b border-slate-100 pb-2">Distribució de Càrrega (ECTS)</h3>
+                    <div class="chart-container">
+                        <canvas id="ectsChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4">Pes relatiu de cada mòdul professional en el currículum global.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Roadmap -->
+        <section id="roadmap" class="mb-16 scroll-mt-20">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">Itinerari Acadèmic</h3>
+                <div class="bg-white rounded-lg p-1 shadow-sm border border-slate-200 inline-flex">
+                    <button onclick="filterModules('all')" id="btn-all" class="px-4 py-2 text-sm font-medium rounded-md bg-sky-50 text-sky-700 transition">Curs Complet</button>
+                    <button onclick="filterModules('1')" id="btn-1" class="px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:bg-slate-50 transition">1r Trimestre</button>
+                    <button onclick="filterModules('2')" id="btn-2" class="px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:bg-slate-50 transition">2n Trimestre</button>
+                    <button onclick="filterModules('3')" id="btn-3" class="px-4 py-2 text-sm font-medium rounded-md text-slate-600 hover:bg-slate-50 transition">3r Trimestre</button>
+                </div>
+            </div>
+
+            <!-- Intro Paragraph for this section -->
+            <p class="text-slate-600 mb-8 max-w-4xl">
+                Exploreu els mòduls formatius organitzats temporalment. Seleccioneu un trimestre per veure les matèries específiques que s'impartiran i els seus resultats d'aprenentatge clau. Els mòduls com "Incidents" i "Hacking" es desenvolupen de manera transversal durant diversos trimestres.
+            </p>
+
+            <!-- Module Grid -->
+            <div id="module-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Modules injected via JS -->
+            </div>
+        </section>
+
+        <!-- Interactive Lab Section -->
+        <section id="lab" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+            <div class="bg-slate-900 px-8 py-6 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-1"><i class="fa-solid fa-flask text-sky-400 mr-2"></i> Laboratori Actiu</h3>
+                    <p class="text-slate-400 text-sm">Pràctica sobre el mòdul 5021: Incidents i OSINT</p>
+                </div>
+                <div class="hidden md:block">
+                    <span class="bg-sky-900 text-sky-200 text-xs px-2 py-1 rounded font-mono">Status: LIVE</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                
+                <!-- Left: Taxonomy Simulator -->
+                <div class="p-8 border-b lg:border-b-0 lg:border-r border-slate-200">
+                    <h4 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <span class="bg-blue-100 text-blue-700 h-6 w-6 rounded-full flex items-center justify-center text-xs mr-2">1</span>
+                        Classificador d'Incidents
+                    </h4>
+                    <p class="text-slate-600 text-sm mb-6">
+                        <strong>Escenari "Blackout":</strong> L'empresa rep un correu de rescat en Bitcoins. L'entrada s'ha produït via un fitxer .zip maliciós descarregat per un empleat (suposada factura).
+                    </p>
+
+                    <div class="space-y-4 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <!-- Q1 -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Categoria Principal (ENISA)</label>
+                            <select id="tax-category" class="w-full bg-white border border-slate-300 rounded-md py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Selecciona --</option>
+                                <option value="error">Error Humà</option>
+                                <option value="malware">Programari Maliciós</option>
+                                <option value="dos">Denegació de Servei</option>
+                                <option value="intrusion">Intrusió</option>
+                            </select>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Subcategoria</label>
+                            <select id="tax-sub" class="w-full bg-white border border-slate-300 rounded-md py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Selecciona --</option>
+                                <option value="virus">Virus / Cuc</option>
+                                <option value="spyware">Spyware</option>
+                                <option value="ransomware">Ransomware</option>
+                                <option value="miner">Miner de Cripto</option>
+                            </select>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Vector d'Atac</label>
+                            <select id="tax-vector" class="w-full bg-white border border-slate-300 rounded-md py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Selecciona --</option>
+                                <option value="brute">Força Bruta</option>
+                                <option value="phishing">Enginyeria Social / Phishing</option>
+                                <option value="exploit">Explotació de Vulnerabilitat</option>
+                                <option value="physical">Accés Físic</option>
+                            </select>
+                        </div>
+
+                        <button onclick="checkTaxonomy()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 px-4 rounded-md transition shadow-sm mt-2">
+                            Validar Classificació
+                        </button>
+
+                        <div id="tax-feedback" class="hidden mt-3 p-3 rounded-md text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- Right: OSINT Tools Explorer -->
+                <div class="p-8 bg-slate-50/50">
+                    <h4 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <span class="bg-emerald-100 text-emerald-700 h-6 w-6 rounded-full flex items-center justify-center text-xs mr-2">2</span>
+                        Eines OSINT: Anàlisi de Superfície
+                    </h4>
+                    <p class="text-slate-600 text-sm mb-6">
+                        Selecciona una eina per veure la seva aplicació pràctica en la fase de reconeixement.
+                    </p>
+
+                    <div class="space-y-3">
+                        <!-- Tool 1 -->
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleTool('tool1')" class="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-slate-50">
+                                <span class="font-semibold text-slate-700">TheHarvester</span>
+                                <i id="icon-tool1" class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+                            </button>
+                            <div id="tool1" class="hidden px-4 py-3 border-t border-slate-100 bg-slate-50 text-sm text-slate-600">
+                                <p class="mb-2"><strong>Funció:</strong> Recol·lecció de correus electrònics, subdominis, hosts, noms d'empleats, ports oberts i banners.</p>
+                                <code class="block bg-slate-800 text-green-400 p-2 rounded text-xs font-mono">theHarvester -d empresa.com -b google</code>
+                            </div>
+                        </div>
+
+                        <!-- Tool 2 -->
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleTool('tool2')" class="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-slate-50">
+                                <span class="font-semibold text-slate-700">Hunter.io</span>
+                                <i id="icon-tool2" class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+                            </button>
+                            <div id="tool2" class="hidden px-4 py-3 border-t border-slate-100 bg-slate-50 text-sm text-slate-600">
+                                <p><strong>Funció:</strong> Identificar el patró de creació de correus corporatius (ex: {nom}.{cognom}@empresa.com) i llistar adreces vàlides conegudes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tool 3 -->
+                        <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleTool('tool3')" class="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-slate-50">
+                                <span class="font-semibold text-slate-700">Google Dorks</span>
+                                <i id="icon-tool3" class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+                            </button>
+                            <div id="tool3" class="hidden px-4 py-3 border-t border-slate-100 bg-slate-50 text-sm text-slate-600">
+                                <p class="mb-2"><strong>Funció:</strong> Consultes avançades per trobar fitxers sensibles exposats.</p>
+                                <code class="block bg-slate-800 text-green-400 p-2 rounded text-xs font-mono">site:pastebin.com "empresa" AND "password"</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-400 text-sm pb-8 border-t border-slate-200 pt-8">
+            <p>© 2025 Generalitat de Catalunya - Departament d'Educació i Formació Professional</p>
+            <p class="mt-2">Curs d'Especialització en Ciberseguretat (Reial Decret 479/2020)</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data Models ---
+        const modules = [
+            {
+                code: "5021",
+                title: "Incidents de Ciberseguretat",
+                hours: 99,
+                ects: 9,
+                trimesters: [1, 2, 3],
+                color: "bg-red-50 text-red-700 border-red-200",
+                icon: "fa-bell",
+                desc: "Gestió integral d'incidents: des de la detecció OSINT fins a la resposta i notificació legal.",
+                outcomes: [
+                    "1.1 Defineix els principis generals de ciberseguretat.",
+                    "2.1 Classifica i defineix la taxonomia d'incidents.",
+                    "3.3 Realitza la investigació d'incidents.",
+                    "4.2 Prepara respostes ciberresilients."
+                ]
+            },
+            {
+                code: "5022",
+                title: "Enfortiment de Xarxes i Sistemes",
+                hours: 132,
+                ects: 10,
+                trimesters: [1, 2],
+                color: "bg-blue-50 text-blue-700 border-blue-200",
+                icon: "fa-network-wired",
+                desc: "Bastionat (Hardening) d'infraestructures, control d'accés (RADIUS/NAC) i segmentació segura.",
+                outcomes: ["Bastionat de SO", "Gestió de credencials", "Segmentació de xarxa"]
+            },
+            {
+                code: "5023",
+                title: "Posada en Producció Segura",
+                hours: 99,
+                ects: 7,
+                trimesters: [2],
+                color: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                icon: "fa-server",
+                desc: "Desenvolupament segur (DevSecOps), seguretat en apps web/mòbil i desplegament continu.",
+                outcomes: ["Seguretat Web", "DevSecOps", "Desplegament Segur"]
+            },
+            {
+                code: "5024",
+                title: "Anàlisi Forense Informàtic",
+                hours: 99,
+                ects: 7,
+                trimesters: [3],
+                color: "bg-purple-50 text-purple-700 border-purple-200",
+                icon: "fa-magnifying-glass",
+                desc: "Recuperació d'evidències digitals, cadena de custòdia i elaboració d'informes pericials.",
+                outcomes: ["Preservació d'evidències", "Anàlisi de disc/memòria", "Informes pericials"]
+            },
+            {
+                code: "5025",
+                title: "Hacking Ètic",
+                hours: 99,
+                ects: 7,
+                trimesters: [2, 3],
+                color: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                icon: "fa-user-secret",
+                desc: "Simulació d'atacs (Pentesting), exercicis Red Team vs Blue Team i anàlisi de vulnerabilitats.",
+                outcomes: ["Footprinting", "Explotació", "Post-explotació"]
+            },
+            {
+                code: "5026",
+                title: "Normativa de Ciberseguretat",
+                hours: 66,
+                ects: 3,
+                trimesters: [1],
+                color: "bg-amber-50 text-amber-700 border-amber-200",
+                icon: "fa-scale-balanced",
+                desc: "Marc legal: ENS, RGPD, Llei PIC i compliment normatiu (Compliance).",
+                outcomes: ["Legislació", "Compliance", "Anàlisi de Riscos"]
+            },
+            {
+                code: "C087",
+                title: "Projecte de Ciberseguretat",
+                hours: 126,
+                ects: 0, 
+                trimesters: [1, 3],
+                color: "bg-slate-100 text-slate-700 border-slate-300",
+                icon: "fa-diagram-project",
+                desc: "Integració transversal de competències. Disseny, execució i defensa d'un projecte professional.",
+                outcomes: ["Planificació", "Execució Tècnica", "Defensa"]
+            }
+        ];
+
+        // --- Core Interactions ---
+
+        function initApp() {
+            renderChart();
+            filterModules('all');
+        }
+
+        // 1. Chart Rendering
+        function renderChart() {
+            const ctx = document.getElementById('ectsChart').getContext('2d');
+            
+            // Filter out Project (0 ECTS typically in visualization context or separate)
+            // But let's show relative weight of content modules
+            const validModules = modules.filter(m => m.code !== 'C087');
+            const labels = validModules.map(m => m.code);
+            const data = validModules.map(m => m.ects);
+            const colors = ['#fecaca', '#bfdbfe', '#c7d2fe', '#e9d5ff', '#a7f3d0', '#fde68a']; // Matching tailwind classes
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: { family: "'Inter', sans-serif", size: 11 },
+                                boxWidth: 12
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 2. Module Filtering & Rendering
+        function filterModules(filter) {
+            const grid = document.getElementById('module-grid');
+            grid.innerHTML = ''; // Clear current
+
+            // Button States
+            const btns = ['btn-all', 'btn-1', 'btn-2', 'btn-3'];
+            btns.forEach(id => {
+                const btn = document.getElementById(id);
+                if ((id === 'btn-all' && filter === 'all') || id === `btn-${filter}`) {
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+                    btn.classList.add('bg-sky-50', 'text-sky-700');
+                } else {
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+                    btn.classList.remove('bg-sky-50', 'text-sky-700');
+                }
+            });
+
+            // Logic
+            let displayModules = [];
+            if (filter === 'all') {
+                displayModules = modules;
+            } else {
+                const tri = parseInt(filter);
+                displayModules = modules.filter(m => m.trimesters.includes(tri));
+            }
+
+            // Render
+            displayModules.forEach(mod => {
+                // Determine if we are filtering specific trimesters to show specific content context (simulated)
+                let trimesterBadge = '';
+                if(filter !== 'all') {
+                   trimesterBadge = `<span class="inline-block px-2 py-1 text-xs font-semibold bg-white rounded border border-slate-200 shadow-sm ml-auto">Trimestre ${filter}</span>`;
+                }
+
+                // List outcomes
+                const outcomesList = mod.outcomes.map(o => `<li class="flex items-start"><i class="fa-solid fa-angle-right text-xs mt-1.5 mr-2 opacity-50"></i><span>${o}</span></li>`).join('');
+
+                const html = `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col card-hover transition duration-200">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 rounded-lg ${mod.color.split(' ')[0]} ${mod.color.split(' ')[1]}">
+                                <i class="fa-solid ${mod.icon} text-xl"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-2xl font-bold text-slate-800">${mod.hours}h</span>
+                                <span class="text-xs text-slate-500 font-medium">ECTS: ${mod.ects > 0 ? mod.ects : '-'}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center mb-1">
+                                <span class="text-xs font-mono text-slate-400 mr-2">${mod.code}</span>
+                                ${trimesterBadge}
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 leading-tight">${mod.title}</h4>
+                        </div>
+                        
+                        <p class="text-slate-600 text-sm mb-4 flex-grow">${mod.desc}</p>
+                        
+                        <div class="mt-auto pt-4 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Punts Clau</p>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                ${outcomesList}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+
+        // 3. Taxonomy Simulator Logic
+        function checkTaxonomy() {
+            const cat = document.getElementById('tax-category').value;
+            const sub = document.getElementById('tax-sub').value;
+            const vec = document.getElementById('tax-vector').value;
+            const feedback = document.getElementById('tax-feedback');
+
+            // Correct answers based on worksheet: Malware, Ransomware, Phishing
+            const isCorrect = (cat === 'malware' && sub === 'ransomware' && vec === 'phishing');
+            
+            feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-green-50', 'text-green-700');
+
+            if (isCorrect) {
+                feedback.innerHTML = `<div class="flex items-center font-bold"><i class="fa-solid fa-circle-check mr-2"></i> Correcte!</div>
+                <p class="mt-1">Has identificat correctament l'amenaça segons la taxonomia ENISA.</p>`;
+                feedback.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
+            } else {
+                feedback.innerHTML = `<div class="flex items-center font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Revisa la teva anàlisi.</div>
+                <p class="mt-1">Pistes: Es demana un rescat (Ransom), i l'entrada ha estat un engany per correu (Phishing).</p>`;
+                feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+            }
+        }
+
+        // 4. OSINT Tool Toggles
+        function toggleTool(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Navigation Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>

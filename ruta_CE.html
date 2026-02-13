@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master en Ciberseguridad - Itinerario Unificado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --bg: #0b0f1a;
+            --card: #161b2a;
+            --accent-1: #0ea5e9; /* Sky - Básico */
+            --accent-2: #6366f1; /* Indigo - Intermedio */
+            --accent-3: #f43f5e; /* Rose - Avanzado */
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .glass-card {
+            background: rgba(22, 27, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+        }
+
+        .correct { border: 2px solid #10b981 !important; background: rgba(16, 185, 129, 0.1) !important; }
+        .incorrect { border: 2px solid #ef4444 !important; background: rgba(239, 68, 68, 0.1) !important; }
+        
+        .feedback { display: none; margin-top: 1rem; padding: 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; border-left: 4px solid #3b82f6; background: #1e293b; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.4s ease forwards; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-xl">C</div>
+                <span class="font-extrabold text-xl tracking-tighter uppercase hidden md:block">CiberSec<span class="text-blue-500">Pro</span></span>
+            </div>
+            
+            <nav class="flex gap-4 md:gap-8 overflow-x-auto">
+                <button onclick="showSection('1.1')" id="nav-1.1" class="nav-link active text-sky-400 font-semibold px-2">1.1 Básico</button>
+                <button onclick="showSection('1.2')" id="nav-1.2" class="nav-link text-indigo-400 font-semibold px-2">1.2 Intermedio</button>
+                <button onclick="showSection('1.3')" id="nav-1.3" class="nav-link text-rose-400 font-semibold px-2">1.3 Avanzado</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- SECCIÓN 1.1: BÁSICOS -->
+        <section id="sec-1.1" class="animate-fade">
+            <div class="mb-10">
+              <h3 class="text-4xl font-black mt-2"><a href="CyberSec_Curriculum_App.html" style="color: yellow;">Máster de CiberSeguridad</a></h3>
+              <br><br>
+                <span class="text-sky-500 font-bold tracking-widest text-sm uppercase">Fase de Entrada</span>
+                
+                <h2 class="text-4xl font-black mt-2">Conocimientos Básicos </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl text-lg italic">
+                    "La base de todo experto. Conceptos adquiridos en ciclos ASIX/DAM/DAW que permiten entender la arquitectura del riesgo."
+                </p>
+                
+                 <h2 class="text-4xl font-black mt-2"><a href="Conceptos-basicos-seguridad.html"  style="color: yellow;">Click here ...</a></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mb-12">
+                <div class="glass-card p-5 rounded-xl border-l-4 border-sky-500">
+                    <h4 class="font-bold text-sky-400 mb-2">Infraestructura</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">TCP/IP, OSI, DNS, DHCP, HTTP. Administración de Windows y Linux Server.</p>
+                </div>
+                <div class="glass-card p-5 rounded-xl border-l-4 border-sky-500">
+                    <h4 class="font-bold text-sky-400 mb-2">Desarrollo</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Scripting (Python/Bash), Bases de Datos Relacionales y metodologías de desarrollo.</p>
+                </div>
+                <div class="glass-card p-5 rounded-xl border-l-4 border-sky-500">
+                    <h4 class="font-bold text-sky-400 mb-2">Virtualización</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Gestión de hipervisores y contenedores básicos para aislamiento de servicios.</p>
+                </div>
+            </div>
+
+            <div class="space-y-6" id="quiz-1.1">
+                <div class="glass-card p-8 rounded-2xl question-node" data-correct="c">
+                    <span class="text-sky-500 font-mono text-sm mb-4 block underline">PREGUNTA_01 // CAPAS_RED</span>
+                    <p class="text-xl font-semibold mb-6">¿Cuál es la función principal de la capa de Transporte (Capa 4) en el modelo OSI?</p>
+                    <div class="grid gap-3">
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Enrutamiento lógico de paquetes mediante IP</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Controlar el acceso al medio físico</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Segmentación, control de flujo y entrega de extremo a extremo</button>
+                    </div>
+                    <div class="feedback">Explicación: La capa 4 (TCP/UDP) se encarga de que los datos lleguen completos y en orden entre aplicaciones.</div>
+                </div>
+                <button onclick="validateLevel('1.1')" class="w-full bg-sky-600 hover:bg-sky-500 py-4 rounded-xl font-bold shadow-lg shadow-sky-900/40">Evaluar Nivel 1.1</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1.2: INTERMEDIOS -->
+        <section id="sec-1.2" class="hidden animate-fade">
+            <div class="mb-10">
+                <span class="text-indigo-500 font-bold tracking-widest text-sm uppercase">Núcleo de Especialización</span>
+                <h2 class="text-4xl font-black mt-2">Competencias Técnicas</h2>
+                <p class="text-slate-400 mt-4 max-w-2xl text-lg italic">
+                    "Donde la teoría se convierte en defensa activa. Implementación de controles y arquitecturas resilientes."
+                </p>
+                   <h3 class="text-4xl font-black mt-2"><a href="Conocimientos-intermedios-1.2.html"  style="color: yellow;">Click here ...</a></h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-500/30">
+                    <ul class="text-sm space-y-3">
+                        <li class="flex gap-2"><span>🛡️</span> Hardening de SO y Apps</li>
+                        <li class="flex gap-2"><span>📡</span> Seguridad WPA2/WPA3</li>
+                        <li class="flex gap-2"><span>🔑</span> PKI y Criptografía Aplicada</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-500/30">
+                    <ul class="text-sm space-y-3">
+                        <li class="flex gap-2"><span>🔥</span> Firewalls e IDS/IPS</li>
+                        <li class="flex gap-2"><span>🔍</span> Análisis OWASP Top 10</li>
+                        <li class="flex gap-2"><span>📊</span> Gestión SIEM y Logs</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-500/30">
+                    <ul class="text-sm space-y-3">
+                        <li class="flex gap-2"><span>🚀</span> DevSecOps y CI/CD</li>
+                        <li class="flex gap-2"><span>⚖️</span> RGPD y LOPDGDD</li>
+                        <li class="flex gap-2"><span>🩹</span> Respuesta Incidentes L1</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="space-y-6" id="quiz-1.2">
+                <div class="glass-card p-8 rounded-2xl question-node" data-correct="b">
+                    <span class="text-indigo-500 font-mono text-sm mb-4 block underline">PREGUNTA_02 // ACCESO_RECURSOS</span>
+                    <p class="text-xl font-semibold mb-6">Si necesitas centralizar la autenticación de dispositivos de red (switches/routers) con auditoría detallada, ¿qué protocolo es más adecuado?</p>
+                    <div class="grid gap-3">
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">RADIUS</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">TACACS+</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">LDAP</button>
+                    </div>
+                    <div class="feedback">Explicación: TACACS+ separa autenticación, autorización y contabilidad (AAA) y cifra todo el paquete, siendo ideal para administración de equipos.</div>
+                </div>
+                <button onclick="validateLevel('1.2')" class="w-full bg-indigo-600 hover:bg-indigo-500 py-4 rounded-xl font-bold shadow-lg shadow-indigo-900/40">Evaluar Nivel 1.2</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1.3: AVANZADOS -->
+        <section id="sec-1.3" class="hidden animate-fade">
+            <div class="mb-10">
+                <span class="text-rose-500 font-bold tracking-widest text-sm uppercase">Maestría</span>
+                <h2 class="text-4xl font-black mt-2">Especialización Profesional</h2>
+                <p class="text-slate-400 mt-4 max-w-2xl text-lg italic">
+                    "Liderazgo, inteligencia y respuesta de alto impacto. La frontera de la ciberseguridad corporativa."
+                </p>
+                  <h3 class="text-4xl font-black mt-2"><a href="Conocimientos-avanzados-1.3.html"  style="color: yellow;">Click here ...</a></h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-12">
+                <div class="glass-card p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-500 rounded-lg flex items-center justify-center shrink-0">🚩</div>
+                    <div>
+                        <h5 class="font-bold">Red Team vs Blue Team</h5>
+                        <p class="text-xs text-slate-500 mt-1">Simulaciones de adversarios y defensa proactiva en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-500 rounded-lg flex items-center justify-center shrink-0">☁️</div>
+                    <div>
+                        <h5 class="font-bold">Multi-Cloud Security</h5>
+                        <p class="text-xs text-slate-500 mt-1">Seguridad avanzada en entornos AWS, Azure y Google Cloud híbridos.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-500 rounded-lg flex items-center justify-center shrink-0">🕵️</div>
+                    <div>
+                        <h5 class="font-bold">Análisis Forense Pro</h5>
+                        <p class="text-xs text-slate-500 mt-1">Investigación en Cloud, IoT, móviles y análisis de malware/exploits.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-500 rounded-lg flex items-center justify-center shrink-0">⚛️</div>
+                    <div>
+                        <h5 class="font-bold">Cripto Cuántica & Zero Trust</h5>
+                        <p class="text-xs text-slate-500 mt-1">Arquitecturas modernas y preparación para la era post-cuántica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6" id="quiz-1.3">
+                <div class="glass-card p-8 rounded-2xl question-node" data-correct="a">
+                    <span class="text-rose-500 font-mono text-sm mb-4 block underline">PREGUNTA_03 // GESTIÓN_IDENTIDAD</span>
+                    <p class="text-xl font-semibold mb-6">En una Arquitectura Zero Trust (ZTA), ¿qué afirmación define mejor el plano de control?</p>
+                    <div class="grid gap-3">
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Determina si un sujeto puede acceder a un recurso basándose en políticas dinámicas</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Es el canal por el cual fluyen los datos cifrados entre usuarios</button>
+                        <button class="option-btn p-4 rounded-xl border border-slate-700 text-left hover:bg-slate-800 transition">Es la VPN física que conecta los racks del centro de datos</button>
+                    </div>
+                    <div class="feedback">Explicación: El plano de control en ZTA actúa como el "Policy Engine", tomando decisiones de acceso constantes y contextuales.</div>
+                </div>
+                <button onclick="validateLevel('1.3')" class="w-full bg-rose-600 hover:bg-rose-500 py-4 rounded-xl font-bold shadow-lg shadow-rose-900/40">Evaluar Nivel 1.3</button>
+            </div>
+        </section>
+
+        <!-- RESULTADOS -->
+        <div id="summary-card" class="hidden mt-20 glass-card p-10 rounded-3xl border-2 border-blue-500/50 text-center">
+            <h2 class="text-3xl font-bold mb-4">Análisis de Perfil Profesional</h2>
+            <div id="stats" class="text-5xl font-black text-blue-400 mb-6">0%</div>
+            <p id="summary-text" class="text-slate-300 max-w-xl mx-auto"></p>
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="location.reload()" class="bg-slate-800 px-6 py-2 rounded-lg hover:bg-slate-700 transition">Reiniciar Itinerario</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-slate-900 text-center text-slate-600 text-sm">
+        <p>Especialización en Ciberseguridad - Orientaciones Educativas 2026</p>
+    </footer>
+
+    <script>
+        // Lógica de Navegación
+        function showSection(id) {
+            document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('sec-' + id).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(n => {
+                n.classList.remove('active', 'text-sky-400', 'text-indigo-400', 'text-rose-400');
+                n.classList.add('text-slate-500');
+            });
+
+            const currentNav = document.getElementById('nav-' + id);
+            currentNav.classList.add('active');
+            if(id === '1.1') currentNav.classList.add('text-sky-400');
+            if(id === '1.2') currentNav.classList.add('text-indigo-400');
+            if(id === '1.3') currentNav.classList.add('text-rose-400');
+            
+            document.getElementById('summary-card').classList.add('hidden');
+        }
+
+        // Selección de opciones
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const parent = this.closest('.grid');
+                parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('bg-blue-900/40', 'border-blue-500'));
+                this.classList.add('bg-blue-900/40', 'border-blue-500');
+                this.parentElement.dataset.selection = Array.from(parent.children).indexOf(this);
+            });
+        });
+
+        const correctIndexes = { "1.1": 2, "1.2": 1, "1.3": 0 };
+        const progress = { "1.1": false, "1.2": false, "1.3": false };
+
+        function validateLevel(lvl) {
+            const container = document.getElementById('quiz-' + lvl);
+            const questionNode = container.querySelector('.question-node');
+            const options = questionNode.querySelectorAll('.option-btn');
+            const feedback = questionNode.querySelector('.feedback');
+            const selectionIdx = parseInt(questionNode.querySelector('.grid').dataset.selection);
+
+            options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+            
+            if (isNaN(selectionIdx)) {
+                alert("Por favor, selecciona una respuesta antes de evaluar.");
+                return;
+            }
+
+            const isCorrect = selectionIdx === correctIndexes[lvl];
+            options[selectionIdx].classList.add(isCorrect ? 'correct' : 'incorrect');
+            options[correctIndexes[lvl]].classList.add('correct');
+            feedback.style.display = 'block';
+            
+            progress[lvl] = isCorrect;
+
+            // Mostrar resumen final si se completa el avanzado
+            if(lvl === '1.3') {
+                showSummary();
+            }
+        }
+
+        function showSummary() {
+            const card = document.getElementById('summary-card');
+            const stats = document.getElementById('stats');
+            const text = document.getElementById('summary-text');
+            
+            const total = Object.values(progress).filter(v => v).length;
+            const percentage = Math.round((total / 3) * 100);
+            
+            card.classList.remove('hidden');
+            stats.innerText = percentage + "%";
+
+            if(percentage === 100) {
+                text.innerText = "¡Enhorabuena! Has demostrado un dominio completo del itinerario. Estás preparado para liderar proyectos de ciberseguridad avanzada.";
+            } else if (percentage >= 60) {
+                text.innerText = "Buen desempeño. Tienes las bases y el conocimiento intermedio, pero te falta pulir la visión estratégica y avanzada.";
+            } else {
+                text.innerText = "Aún queda camino por recorrer. Concéntrate en fortalecer las bases de redes y hardening antes de pasar a la ofensiva.";
+            }
+            card.scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>

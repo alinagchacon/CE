@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto 1.1: Requisitos de Entrada - Ciberseguridad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+            --secondary: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #f1f5f9; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; }
+        .input-radio { accent-color: var(--primary); width: 1.1rem; height: 1.1rem; }
+        
+        .correct { border: 2px solid var(--success) !important; background-color: rgba(16, 185, 129, 0.1) !important; }
+        .incorrect { border: 2px solid var(--error) !important; background-color: rgba(239, 68, 68, 0.1) !important; }
+        .feedback { display: none; margin-top: 0.75rem; font-size: 0.875rem; padding: 0.75rem; border-radius: 0.5rem; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Encabezado -->
+        <header class="mb-12 border-b border-slate-700 pb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-sky-500 text-white px-3 py-1 rounded text-sm font-bold">PUNTO 1.1</span>
+                <h1 class="text-3xl font-bold tracking-tight">Conocimientos Básicos de Entrada</h1>
+            </div>
+            <p class="text-slate-400 leading-relaxed">
+                Este módulo valida las competencias transversales adquiridas en ciclos previos (ASIX, DAM, DAW). 
+                Es fundamental dominar estos conceptos para abordar con éxito la especialización en Ciberseguridad.
+            </p>
+        </header>
+
+        <!-- Lista de Requisitos -->
+        <section class="grid md:grid-cols-2 gap-4 mb-16">
+            <div class="card p-6">
+                <h3 class="text-sky-400 font-bold mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    Sistemas y Redes
+                </h3>
+                <ul class="text-sm space-y-2 text-slate-300">
+                    <li>• Modelo OSI y Pilas TCP/IP</li>
+                    <li>• Administración Windows/Linux (CLI)</li>
+                    <li>• Servicios (DNS, DHCP, HTTP/S)</li>
+                    <li>• Virtualización y Docker básico</li>
+                </ul>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-emerald-400 font-bold mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    Desarrollo y Datos
+                </h3>
+                <ul class="text-sm space-y-2 text-slate-300">
+                    <li>• Scripting (Bash/Python/PowerShell)</li>
+                    <li>• SQL y Modelado Relacional</li>
+                    <li>• Metodologías Ágiles (Git/DevOps)</li>
+                    <li>• Normativa (RGPD/LOPD básico)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Cuestionario Interactivo -->
+        <section id="quiz-container" class="space-y-8">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-2 h-8 bg-sky-500 rounded-full"></span>
+                Test de Autoevaluación Técnica
+            </h2>
+
+            <form id="qa-form" class="space-y-6">
+                <!-- Pregunta 1: Redes -->
+                <div class="card p-6 question-node" data-correct="c">
+                    <p class="font-semibold mb-4 text-lg">1. ¿En qué capa del modelo OSI opera un Firewall de filtrado de paquetes que analiza direcciones IP?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q1" value="a" class="input-radio"> <span>Capa 2 (Enlace de datos)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q1" value="b" class="input-radio"> <span>Capa 4 (Transporte)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q1" value="c" class="input-radio"> <span>Capa 3 (Red)</span>
+                        </label>
+                    </div>
+                    <div class="feedback bg-slate-700 text-sky-300">
+                        <strong>Correcto:</strong> La capa de Red gestiona el direccionamiento lógico e IP. Los firewalls de red tradicionales operan aquí.
+                    </div>
+                </div>
+
+                <!-- Pregunta 2: Administración SO -->
+                <div class="card p-6 question-node" data-correct="b">
+                    <p class="font-semibold mb-4 text-lg">2. En Linux, ¿qué comando se utiliza para cambiar el propietario de un archivo?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q2" value="a" class="input-radio"> <span class="code-font">chmod</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q2" value="b" class="input-radio"> <span class="code-font">chown</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q2" value="c" class="input-radio"> <span class="code-font">ps -ef</span>
+                        </label>
+                    </div>
+                    <div class="feedback bg-slate-700 text-sky-300">
+                        <strong>Correcto:</strong> <code class="text-white">chown</code> (change owner) modifica el usuario y grupo propietario. <code class="text-white">chmod</code> cambia los permisos.
+                    </div>
+                </div>
+
+                <!-- Pregunta 3: Servicios -->
+                <div class="card p-6 question-node" data-correct="a">
+                    <p class="font-semibold mb-4 text-lg">3. ¿Qué registro de DNS se utiliza para mapear un nombre de dominio a una dirección IPv4?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q3" value="a" class="input-radio"> <span>Registro A</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q3" value="b" class="input-radio"> <span>Registro MX</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q3" value="c" class="input-radio"> <span>Registro AAAA</span>
+                        </label>
+                    </div>
+                    <div class="feedback bg-slate-700 text-sky-300">
+                        <strong>Correcto:</strong> El registro A es para IPv4. El registro AAAA es para IPv6 y el MX para servidores de correo.
+                    </div>
+                </div>
+
+                <!-- Pregunta 4: Programación -->
+                <div class="card p-6 question-node" data-correct="b">
+                    <p class="font-semibold mb-4 text-lg">4. ¿Cuál es el propósito principal de un bloque <span class="code-font">try...except</span> en Python?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q4" value="a" class="input-radio"> <span>Optimizar la velocidad de ejecución</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q4" value="b" class="input-radio"> <span>Manejar errores y excepciones en tiempo de ejecución</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q4" value="c" class="input-radio"> <span>Declarar variables globales</span>
+                        </label>
+                    </div>
+                    <div class="feedback bg-slate-700 text-sky-300">
+                        <strong>Correcto:</strong> Permite que el programa no se detenga bruscamente ante un error inesperado, manejándolo de forma controlada.
+                    </div>
+                </div>
+
+                <!-- Pregunta 5: Virtualización -->
+                <div class="card p-6 question-node" data-correct="c">
+                    <p class="font-semibold mb-4 text-lg">5. ¿Cuál es la principal diferencia entre una Máquina Virtual (MV) y un Contenedor (Docker)?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q5" value="a" class="input-radio"> <span>Los contenedores son más pesados</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q5" value="b" class="input-radio"> <span>Las MV no requieren un Hipervisor</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                            <input type="radio" name="q5" value="c" class="input-radio"> <span>Los contenedores comparten el kernel del SO anfitrión</span>
+                        </label>
+                    </div>
+                    <div class="feedback bg-slate-700 text-sky-300">
+                        <strong>Correcto:</strong> Al compartir el kernel, los contenedores son mucho más ligeros y rápidos que las MVs, que emulan hardware completo.
+                    </div>
+                </div>
+
+                <button type="button" onclick="evaluateQuiz()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-95 shadow-lg shadow-sky-500/20">
+                    Evaluar mis Conocimientos
+                </button>
+            </form>
+
+            <div id="results" class="hidden animate-pulse">
+                <div class="p-8 card text-center border-sky-500 border-2">
+                    <h3 class="text-3xl font-bold mb-2 text-sky-400">Puntuación: <span id="score-val">0</span>/5</h3>
+                    <p id="status-msg" class="text-slate-300"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="mt-20 py-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+        <p>© 2026 - Especialización en Ciberseguridad - Área de Requisitos de Entrada</p>
+    </footer>
+
+    <script>
+        function evaluateQuiz() {
+            const questions = document.querySelectorAll('.question-node');
+            let score = 0;
+
+            questions.forEach((q, index) => {
+                const correct = q.getAttribute('data-correct');
+                const selected = q.querySelector('input:checked');
+                const feedback = q.querySelector('.feedback');
+                const labels = q.querySelectorAll('label');
+
+                // Reset
+                labels.forEach(l => {
+                    l.classList.remove('correct', 'incorrect');
+                });
+
+                if (selected) {
+                    if (selected.value === correct) {
+                        score++;
+                        selected.closest('label').classList.add('correct');
+                    } else {
+                        selected.closest('label').classList.add('incorrect');
+                    }
+                }
+
+                // Mostrar respuesta correcta y feedback
+                labels.forEach(l => {
+                    if(l.querySelector('input').value === correct) {
+                        l.classList.add('correct');
+                    }
+                });
+                feedback.style.display = 'block';
+            });
+
+            // Resultados finales
+            const results = document.getElementById('results');
+            const scoreVal = document.getElementById('score-val');
+            const statusMsg = document.getElementById('status-msg');
+
+            results.classList.remove('hidden');
+            scoreVal.innerText = score;
+
+            if (score >= 4) {
+                statusMsg.innerText = "Excelente base. Estás preparado para iniciar el curso de especialización.";
+            } else if (score >= 3) {
+                statusMsg.innerText = "Base aceptable, pero se recomienda repasar los puntos señalados en rojo.";
+            } else {
+                statusMsg.innerText = "Se recomienda un refuerzo intensivo de los conceptos básicos antes de avanzar.";
+            }
+
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

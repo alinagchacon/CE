@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialización: Conocimientos Avanzados (Nivel Experto)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        :root {
+            --accent: #fb7185; /* Rose 400 */
+            --bg: #020617;
+            --card: #0f172a;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg); 
+            color: #f8fafc;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 113, 133, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 0 40px -10px rgba(251, 113, 133, 0.2);
+        }
+
+        .expert-btn {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            transition: all 0.3s ease;
+        }
+
+        .expert-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+        }
+
+        .correct-ans { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.1) !important; color: #34d399; }
+        .incorrect-ans { border-color: #f43f5e !important; background: rgba(244, 63, 94, 0.1) !important; color: #fb7185; }
+        .feedback { display: none; margin-top: 12px; font-size: 0.9rem; color: #94a3b8; line-height: 1.5; }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Header Seccion 1.3 -->
+        <header class="mb-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-4 py-1 mb-4 text-xs font-black tracking-widest text-white uppercase bg-rose-600 rounded-sm">Nivel 1.3 - Especialización Profesional</span>
+                    <h1 class="text-5xl md:text-6xl font-black mb-6 tracking-tighter">
+                        Especialización <span class="text-rose-500 italic">Profesional</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        Estas competencias representan la cima del itinerario profesional. Se desarrollan mediante la práctica continua, la investigación de amenazas y la gestión de infraestructuras críticas.
+                    </p>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="mono text-rose-500/50 text-xs p-4 border border-rose-500/20 rounded-lg bg-rose-500/5">
+                        [ STATUS: SENIOR_ENGINEER ]<br>
+                        [ MODULE: ADV_THREAT_INTEL ]<br>
+                        [ ACCESS: UNRESTRICTED ]
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bloques de Conocimiento Avanzado -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+            
+            <!-- Bloque 1: Ofensiva y Análisis -->
+            <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-rose-500">01.</span> Ofensiva Avanzada
+                </h3>
+                <ul class="space-y-3 text-slate-400 text-sm leading-relaxed">
+                    <li><strong class="text-slate-200">Pentesting y Ethical Hacking:</strong> Explotación de vulnerabilidades complejas y bypass de controles.</li>
+                    <li><strong class="text-slate-200">Ingeniería Inversa:</strong> Análisis binario de malware y descubrimiento de exploits 0-day.</li>
+                    <li><strong class="text-slate-200">Red Team:</strong> Simulación de adversarios reales mediante TTPs (Tácticas, Técnicas y Procedimientos).</li>
+                </ul>
+            </div>
+
+            <!-- Bloque 2: Operaciones y Cloud -->
+            <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-rose-500">02.</span> Cloud y Operaciones
+                </h3>
+                <ul class="space-y-3 text-slate-400 text-sm leading-relaxed">
+                    <li><strong class="text-slate-200">Multi-Cloud Security:</strong> Securización de entornos híbridos (AWS, Azure, GCP).</li>
+                    <li><strong class="text-slate-200">Arquitectura de SOC:</strong> Diseño de centros de operaciones para monitorización 24/7.</li>
+                    <li><strong class="text-slate-200">Threat Intelligence:</strong> Análisis predictivo de APTs (Amenazas Persistentes Avanzadas).</li>
+                </ul>
+            </div>
+
+            <!-- Bloque 3: Estrategia y Defensa -->
+            <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-rose-500">03.</span> Resiliencia Corp.
+                </h3>
+                <ul class="space-y-3 text-slate-400 text-sm leading-relaxed">
+                    <li><strong class="text-slate-200">Zero Trust Architecture:</strong> Implementación del modelo de desconfianza total.</li>
+                    <li><strong class="text-slate-200">Gestión de Crisis:</strong> Toma de decisiones bajo presión ante incidentes masivos.</li>
+                    <li><strong class="text-slate-200">Gobierno y ENS:</strong> Cumplimiento con ISO 27001 y el Esquema Nacional de Seguridad.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cuestionario Avanzado -->
+        <section class="max-w-4xl mx-auto mb-32">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black uppercase tracking-tighter mb-4">Cuestionario de Maestría Profesional</h2>
+                <div class="h-1 w-24 bg-rose-600 mx-auto"></div>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Pregunta 1: Threat Intelligence -->
+                <div class="glass-card p-10 rounded-3xl quiz-box" data-answer="c">
+                    <h4 class="text-xl font-bold mb-6 text-slate-200">1. En el análisis de una APT, ¿cuál es el objetivo principal de utilizar el framework MITRE ATT&CK?</h4>
+                    <div class="grid gap-4">
+                        <button onclick="checkAvanzado(this, 'a')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">a) Generar hashes de archivos infectados automáticamente.</button>
+                        <button onclick="checkAvanzado(this, 'b')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">b) Encriptar las comunicaciones del Blue Team.</button>
+                        <button onclick="checkAvanzado(this, 'c')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">c) Identificar y mapear las técnicas y tácticas utilizadas por el adversario durante el ciclo de vida del ataque.</button>
+                    </div>
+                    <div class="feedback">Explicación: MITRE ATT&CK es la base de datos estándar para entender el comportamiento de los atacantes más allá de los indicadores simples (hashes/IPs).</div>
+                </div>
+
+                <!-- Pregunta 2: Zero Trust -->
+                <div class="glass-card p-10 rounded-3xl quiz-box" data-answer="b">
+                    <h4 class="text-xl font-bold mb-6 text-slate-200">2. ¿Cuál es el pilar fundamental de una Arquitectura Zero Trust respecto a la red interna?</h4>
+                    <div class="grid gap-4">
+                        <button onclick="checkAvanzado(this, 'a')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">a) Eliminar el uso de contraseñas y usar solo biometría.</button>
+                        <button onclick="checkAvanzado(this, 'b')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">b) La microsegmentación y la verificación continua de cada solicitud, sin importar su origen.</button>
+                        <button onclick="checkAvanzado(this, 'c')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">c) Bloquear todo el tráfico saliente hacia nubes públicas.</button>
+                    </div>
+                    <div class="feedback">Explicación: Zero Trust asume que la red ya está comprometida y requiere validación explícita para cada recurso y usuario.</div>
+                </div>
+
+                <!-- Pregunta 3: Forense -->
+                <div class="glass-card p-10 rounded-3xl quiz-box" data-answer="a">
+                    <h4 class="text-xl font-bold mb-6 text-slate-200">3. ¿Qué reto principal presenta el análisis forense en entornos Cloud frente al tradicional?</h4>
+                    <div class="grid gap-4">
+                        <button onclick="checkAvanzado(this, 'a')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">a) La falta de acceso físico al hardware y la volatilidad de las instancias efímeras.</button>
+                        <button onclick="checkAvanzado(this, 'b')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">b) Que los datos en la nube no se pueden encriptar.</button>
+                        <button onclick="checkAvanzado(this, 'c')" class="opt w-full text-left p-5 rounded-2xl border border-white/5 hover:bg-white/5 transition-all">c) La imposibilidad de extraer logs de auditoría de servicios PaaS.</button>
+                    </div>
+                    <div class="feedback">Explicación: En Cloud, la infraestructura es dinámica. Perder una instancia sin haber recolectado evidencia RAM/Disco significa perder la prueba forense para siempre.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Informativo -->
+        <footer class="py-12 border-t border-rose-500/10 text-center">
+            <p class="text-slate-500 text-sm mb-4">Módulo 1.3 - Itinerario de Progresión en Ciberseguridad</p>
+            <div class="flex justify-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+                <span class="px-2 py-1 bg-slate-800 rounded">Criptoanálisis</span>
+                <span class="px-2 py-1 bg-slate-800 rounded">Forense IoT</span>
+                <span class="px-2 py-1 bg-slate-800 rounded">Crisis Management</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function checkAvanzado(btn, choice) {
+            const container = btn.closest('.quiz-box');
+            const correct = container.getAttribute('data-answer');
+            const options = container.querySelectorAll('.opt');
+            const feedback = container.querySelector('.feedback');
+
+            options.forEach(o => {
+                o.classList.remove('correct-ans', 'incorrect-ans');
+                o.disabled = true;
+            });
+
+            if (choice === correct) {
+                btn.classList.add('correct-ans');
+            } else {
+                btn.classList.add('incorrect-ans');
+                options.forEach(o => {
+                    if (o.textContent.startsWith(correct + ')')) o.classList.add('correct-ans');
+                });
+            }
+
+            feedback.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

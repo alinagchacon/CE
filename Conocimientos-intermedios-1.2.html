@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialización: Conocimientos Intermedios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+            --card: #1e293b;
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg); 
+            color: #f1f5f9;
+        }
+
+        .code-font { font-family: 'Fira Code', monospace; }
+
+        .topic-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        .correct-ans { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.1) !important; }
+        .incorrect-ans { border-color: #f43f5e !important; background: rgba(244, 63, 94, 0.1) !important; }
+        .feedback { display: none; margin-top: 10px; font-size: 0.875rem; color: #94a3b8; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Encabezado -->
+        <header class="mb-12 text-center">
+            <div class="inline-block px-4 py-1.5 mb-4 text-xs font-bold tracking-widest text-white uppercase bg-indigo-600 rounded-full">Nivel 1.2</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                Conocimientos Intermedios
+            </h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+                Bloque de competencias técnicas centrales desarrolladas durante el Curso de Especialización en Ciberseguridad.
+            </p>
+        </header>
+
+        <!-- Grid de Conocimientos -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            
+            <!-- Item 1 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Arquitectura Perimetral</h3>
+                <p class="text-sm text-slate-400">Diseño de zonas de seguridad (DMZ, Intranet) y defensa en profundidad mediante capas de control independientes.</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-purple-500/10 text-purple-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Autenticación AAA</h3>
+                <p class="text-sm text-slate-400">Implementación de protocolos RADIUS, TACACS+ y Kerberos para control centralizado de acceso y auditoría (AAA).</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Hardening Proactivo</h3>
+                <p class="text-sm text-slate-400">Bastionado de sistemas operativos y aplicaciones eliminando servicios innecesarios y minimizando la superficie de ataque.</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Criptografía y PKI</h3>
+                <p class="text-sm text-slate-400">Gestión de certificados digitales, infraestructuras de clave pública y algoritmos de cifrado simétrico/asimétrico.</p>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-rose-500/10 text-rose-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Análisis OWASP</h3>
+                <p class="text-sm text-slate-400">Detección y mitigación de las vulnerabilidades web más comunes (SQLi, XSS, Broken Auth) según el estándar OWASP.</p>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="topic-card p-6 rounded-2xl">
+                <div class="w-10 h-10 bg-orange-500/10 text-orange-400 rounded-lg flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Respuesta Incidentes</h3>
+                <p class="text-sm text-slate-400">Gestión de alertas L1/L2, análisis de malware básico y cumplimiento normativo (RGPD) en caso de brechas.</p>
+            </div>
+        </div>
+
+        <!-- Cuestionario Interactivo -->
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <span class="p-2 bg-indigo-600 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                </span>
+                Autoevaluación: Módulo Intermedio
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Pregunta 1 -->
+                <div class="topic-card p-8 rounded-3xl quiz-block" data-answer="b">
+                    <p class="text-lg font-bold mb-4">1. ¿Qué protocolo se caracteriza por cifrar todo el paquete y separar las funciones de Autenticación, Autorización y Contabilidad (AAA)?</p>
+                    <div class="grid gap-3">
+                        <button onclick="checkQuiz(this, 'a')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">a) RADIUS</button>
+                        <button onclick="checkQuiz(this, 'b')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">b) TACACS+</button>
+                        <button onclick="checkQuiz(this, 'c')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">c) Kerberos</button>
+                    </div>
+                    <p class="feedback">Explicación: TACACS+ es un protocolo de Cisco que cifra todo el contenido y permite una granularidad mayor en la autorización que RADIUS.</p>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="topic-card p-8 rounded-3xl quiz-block" data-answer="c">
+                    <p class="text-lg font-bold mb-4">2. En el contexto de Hardening, ¿qué significa el término "Reducción de la Superficie de Ataque"?</p>
+                    <div class="grid gap-3">
+                        <button onclick="checkQuiz(this, 'a')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">a) Comprar hardware más pequeño para el centro de datos.</button>
+                        <button onclick="checkQuiz(this, 'b')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">b) Instalar un antivirus en cada equipo del usuario.</button>
+                        <button onclick="checkQuiz(this, 'c')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">c) Eliminar funciones, servicios y puertos no utilizados que un atacante podría explotar.</button>
+                    </div>
+                    <p class="feedback">Explicación: Menos servicios activos significan menos vectores potenciales de entrada para un intruso.</p>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="topic-card p-8 rounded-3xl quiz-block" data-answer="a">
+                    <p class="text-lg font-bold mb-4">3. ¿Cuál es el objetivo principal de integrar la seguridad en el ciclo CI/CD (DevSecOps)?</p>
+                    <div class="grid gap-3">
+                        <button onclick="checkQuiz(this, 'a')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">a) Automatizar pruebas de seguridad y detectar vulnerabilidades en etapas tempranas.</button>
+                        <button onclick="checkQuiz(this, 'b')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">b) Asegurar que el servidor de Jenkins tenga una contraseña robusta.</button>
+                        <button onclick="checkQuiz(this, 'c')" class="opt-btn w-full text-left p-4 rounded-xl border border-slate-700 hover:bg-slate-800 transition">c) Cifrar el código fuente para que los programadores no lo vean.</button>
+                    </div>
+                    <p class="feedback">Explicación: DevSecOps busca el "Shift Left", moviendo la seguridad al inicio del desarrollo para reducir costes y riesgos.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-10 border-t border-slate-800 text-slate-500 text-sm">
+            <p>© 2026 Especialización en Ciberseguridad. Itinerario Formativo Profesional.</p>
+        </footer>
+    </div>
+
+    <script>
+        function checkQuiz(btn, selection) {
+            const block = btn.closest('.quiz-block');
+            const correct = block.getAttribute('data-answer');
+            const feedback = block.querySelector('.feedback');
+            const options = block.querySelectorAll('.opt-btn');
+
+            options.forEach(opt => {
+                opt.classList.remove('correct-ans', 'incorrect-ans');
+                opt.disabled = true;
+            });
+
+            if (selection === correct) {
+                btn.classList.add('correct-ans');
+            } else {
+                btn.classList.add('incorrect-ans');
+                // Marcar la correcta para ayuda visual
+                options.forEach(opt => {
+                    if (opt.textContent.startsWith(correct + ')')) {
+                        opt.classList.add('correct-ans');
+                    }
+                });
+            }
+
+            feedback.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
